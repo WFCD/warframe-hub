@@ -25,11 +25,11 @@ type SynthesisTableBodyProps = {
   perPage: number;
 };
 
-const locationLines = (row: SynthTarget, render: (loc: SynthLocation, key: number) => ReactNode) =>
-  row.locations.map((loc, key) => (
-    <span key={`${row.name}-${key}`}>
-      {render(loc, key)}
-      {key + 1 !== row.locations.length ? <br /> : null}
+const locationLines = (row: SynthTarget, render: (loc: SynthLocation) => ReactNode) =>
+  row.locations.map((loc, i) => (
+    <span key={`${row.name}-${loc.planet}-${loc.mission}-${loc.level}-${loc.faction}-${loc.type}`}>
+      {render(loc)}
+      {i + 1 !== row.locations.length ? <br /> : null}
     </span>
   ));
 

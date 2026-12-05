@@ -46,8 +46,8 @@ const VoidTraderInventoryTable: FC<{ items: VoidTraderItem[]; headertext: string
             <Table.Column className='hub-baro-col-credits'>{t('currency.cred')}</Table.Column>
           </Table.Header>
           <Table.Body>
-            {items.map((item, i) => (
-              <Table.Row key={i}>
+            {items.map((item) => (
+              <Table.Row key={`${item.item}-${item.ducats}-${item.credits}`}>
                 <Table.Cell>{item.item}</Table.Cell>
                 <Table.Cell className='hub-baro-col-ducats'>{item.ducats}</Table.Cell>
                 <Table.Cell className='hub-baro-col-credits'>{item.credits}</Table.Cell>

@@ -29,7 +29,17 @@ const stylisticRules: Linter.RulesRecord = {
   ],
   '@stylistic/arrow-parens': ['error', 'always'],
   '@stylistic/comma-dangle': ['error', 'only-multiline'],
-  '@stylistic/object-curly-spacing': ['error', 'always'],
+  '@stylistic/list-style': [
+    'error',
+    {
+      overrides: {
+        '{}': { singleLine: { spacing: 'always' } },
+        '[]': 'off',
+        '()': 'off',
+        '<>': 'off',
+      },
+    },
+  ],
   '@stylistic/quote-props': ['error', 'as-needed'],
   '@stylistic/indent': ['error', 2, { SwitchCase: 1 }],
   '@stylistic/eol-last': ['error', 'always'],

@@ -12,11 +12,27 @@ import { API_TIME_EPOCH_ISO } from '@/lib/shared';
 
 const reversedHealthEvents = ['Thermia Fractures'];
 
+type EventCountedItem = {
+  key?: string;
+  type?: string;
+  count?: number;
+};
+
 type EventReward = {
   items?: string[];
-  countedItems?: unknown[];
+  countedItems?: EventCountedItem[];
   credits?: number;
 };
+
+const countedItemKey = (item: EventCountedItem): string =>
+  item.key ?? `${item.type ?? 'item'}-${item.count ?? ''}`;
+
+const rewardSetKey = (reward: EventReward): string =>
+  [
+    ...(reward.items ?? []),
+    ...(reward.countedItems ?? []).map(countedItemKey),
+    reward.credits != null ? `c${reward.credits}` : '',
+  ].join('|');
 
 type EventJob = {
   type: string;
@@ -134,50 +150,56 @@ const EventsPanel: FC<EventsPanelProps> = ({ events = [] }: EventsPanelProps) =>
                   <div className='hub-event-section'>
                     {event.rewards?.length ? <div className='hub-event-section-title'>{t('events.rewards.header')}</div> : null}
                     <div className='hub-event-chip-row'>
-                      {event.rewards?.map((reward, ri) => (
-                        <span key={`reward-set-${event.id}-${ri}`} className='hub-event-chip-group'>
-                          {reward.items?.map((item) => (
-                            <Chip key={`${event.id}-reward-item-${ri}-${item}`} color='success' size='sm' variant='soft'>
-                              {item}
-                            </Chip>
-                          ))}
-                          {reward.countedItems?.map((item, ci) => (
-                            <Chip
-                              key={`${event.id}-reward-counted-${ri}-${ci}`}
-                              color='success'
-                              size='sm'
-                              variant='soft'
-                            >
-                              {String(item)}
-                            </Chip>
-                          ))}
-                          {reward.credits ? (
-                            <Chip color='accent' size='sm' variant='soft'>
-                              {reward.credits}
-                              {t('currency.credAbbr')}
-                            </Chip>
-                          ) : null}
-                        </span>
-                      ))}
-                      {event.interimSteps?.map((step, si) => (
-                        <span key={`interim-${event.id}-${si}`} className='hub-event-chip-group'>
-                          {step.reward.items?.map((item) => (
-                            <Chip key={`${event.id}-interim-item-${si}-${item}`} color='success' size='sm' variant='soft'>
-                              {item}
-                            </Chip>
-                          ))}
-                          {step.reward.countedItems?.map((item, ci) => (
-                            <Chip
-                              key={`${event.id}-interim-counted-${si}-${ci}`}
-                              color='success'
-                              size='sm'
-                              variant='soft'
-                            >
-                              {String(item)}
-                            </Chip>
-                          ))}
-                        </span>
-                      ))}
+                      {event.rewards?.map((reward) => {
+                        const setKey = `${event.id}-reward-${rewardSetKey(reward)}`;
+                        return (
+                          <span key={setKey} className='hub-event-chip-group'>
+                            {reward.items?.map((item) => (
+                              <Chip key={`${setKey}-item-${item}`} color='success' size='sm' variant='soft'>
+                                {item}
+                              </Chip>
+                            ))}
+                            {reward.countedItems?.map((item) => (
+                              <Chip
+                                key={`${setKey}-counted-${countedItemKey(item)}`}
+                                color='success'
+                                size='sm'
+                                variant='soft'
+                              >
+                                {item.count != null ? `${item.count} ${item.type ?? ''}`.trim() : String(item.type ?? item.key ?? '')}
+                              </Chip>
+                            ))}
+                            {reward.credits ? (
+                              <Chip color='accent' size='sm' variant='soft'>
+                                {reward.credits}
+                                {t('currency.credAbbr')}
+                              </Chip>
+                            ) : null}
+                          </span>
+                        );
+                      })}
+                      {event.interimSteps?.map((step) => {
+                        const setKey = `${event.id}-interim-${rewardSetKey(step.reward)}`;
+                        return (
+                          <span key={setKey} className='hub-event-chip-group'>
+                            {step.reward.items?.map((item) => (
+                              <Chip key={`${setKey}-item-${item}`} color='success' size='sm' variant='soft'>
+                                {item}
+                              </Chip>
+                            ))}
+                            {step.reward.countedItems?.map((item) => (
+                              <Chip
+                                key={`${setKey}-counted-${countedItemKey(item)}`}
+                                color='success'
+                                size='sm'
+                                variant='soft'
+                              >
+                                {item.count != null ? `${item.count} ${item.type ?? ''}`.trim() : String(item.type ?? item.key ?? '')}
+                              </Chip>
+                            ))}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 ) : null}

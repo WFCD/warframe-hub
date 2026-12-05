@@ -50,36 +50,39 @@ const BountyJobsTable: FC<BountyJobsTableProps> = ({
             <Table.Column>{t('bounty.lrange')}</Table.Column>
           </Table.Header>
           <Table.Body>
-            {rows.map((row, index) => (
-              <Fragment key={`${rowKeyPrefix}-${index}`}>
-                <Table.Row className='hub-bounty-row' onAction={() => onToggleRow(index)}>
-                  <Table.Cell>
-                    <div className='hub-bounty-type-cell'>
-                      <i
-                        className={`hub-bounty-type-chevron fas fa-chevron-${row.showDetails ? 'down' : 'right'}`}
-                        aria-hidden
-                      />
-                      <span className='hub-bounty-type-label'>{row.type}</span>
-                    </div>
-                  </Table.Cell>
-                  <Table.Cell className='hub-bounty-col-standing'>{row.standing}</Table.Cell>
-                  <Table.Cell>{row.levelRange}</Table.Cell>
-                </Table.Row>
-                {row.showDetails && (
-                  <Table.Row className='hub-bounty-row-details'>
-                    <Table.Cell colSpan={3}>
-                      <div className='hub-bounty-rewards'>
-                        {dedupeRewardPool(row.rewards).map((reward) => (
-                          <Chip key={`${rowKeyPrefix}-${index}-${reward}`} size='sm' variant='soft'>
-                            {reward}
-                          </Chip>
-                        ))}
+            {rows.map((row, index) => {
+              const rowKey = `${rowKeyPrefix}-${row.type}-${row.levelRange}-${row.standing}`;
+              return (
+                <Fragment key={rowKey}>
+                  <Table.Row className='hub-bounty-row' onAction={() => onToggleRow(index)}>
+                    <Table.Cell>
+                      <div className='hub-bounty-type-cell'>
+                        <i
+                          className={`hub-bounty-type-chevron fas fa-chevron-${row.showDetails ? 'down' : 'right'}`}
+                          aria-hidden
+                        />
+                        <span className='hub-bounty-type-label'>{row.type}</span>
                       </div>
                     </Table.Cell>
+                    <Table.Cell className='hub-bounty-col-standing'>{row.standing}</Table.Cell>
+                    <Table.Cell>{row.levelRange}</Table.Cell>
                   </Table.Row>
-                )}
-              </Fragment>
-            ))}
+                  {row.showDetails && (
+                    <Table.Row className='hub-bounty-row-details'>
+                      <Table.Cell colSpan={3}>
+                        <div className='hub-bounty-rewards'>
+                          {dedupeRewardPool(row.rewards).map((reward) => (
+                            <Chip key={`${rowKey}-${reward}`} size='sm' variant='soft'>
+                              {reward}
+                            </Chip>
+                          ))}
+                        </div>
+                      </Table.Cell>
+                    </Table.Row>
+                  )}
+                </Fragment>
+              );
+            })}
           </Table.Body>
         </Table.Content>
       </Table.ScrollContainer>

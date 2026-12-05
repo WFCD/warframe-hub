@@ -181,8 +181,8 @@ const RivenDataView: FC = () => {
             </tr>
           </thead>
           <tbody>
-            {pageItems.map((row, idx) => (
-              <tr key={`${row.compatibility ?? 'veiled'}-${row.itemType}-${idx}`}>
+            {pageItems.map((row) => (
+              <tr key={`${row.compatibility ?? 'veiled'}-${row.itemType}-${row.rerolled}`}>
                 <td>{toTitleCase(row.compatibility || t('riven.veiled'))}</td>
                 <td>
                   <FishBoolIcon value={row.rerolled} />

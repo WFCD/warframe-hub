@@ -23,7 +23,7 @@ npm install
 npm run dev    # http://localhost:8742
 ```
 
-Requires Node.js 24 (see `.nvmrc`). Optional env: copy [`.example.env`](../.example.env).
+Requires Node.js 26 (see `.nvmrc`). Optional env: copy [`.example.env`](../.example.env).
 
 More layout detail: [docs/LAYOUT.md](../docs/LAYOUT.md). Local tooling: [docs/DEVELOPMENT.md](../docs/DEVELOPMENT.md). Architecture: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
 

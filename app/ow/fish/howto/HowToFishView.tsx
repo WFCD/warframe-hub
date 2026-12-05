@@ -269,7 +269,7 @@ const HowToFishView: FC = () => {
               name: 'Banshee',
               uniqueName: '/Lotus/Powersuits/Banshee/Banshee',
               description:
-                  "Banshee's Sonarr allows you to see outlines of fish for a short time, but doesn't give weak points or waypoints.",
+                "Banshee's Sonarr allows you to see outlines of fish for a short time, but doesn't give weak points or waypoints.",
             }}
             link='https://wiki.warframe.com/w/Banshee'
           />
@@ -279,7 +279,7 @@ const HowToFishView: FC = () => {
               name: 'Limbo',
               uniqueName: '/Lotus/Powersuits/Magician/Magician',
               description:
-                  "Limbo in the rift will see an entity outline, but the spear won't be effective as the fish isn't in the rift",
+                "Limbo in the rift will see an entity outline, but the spear won't be effective as the fish isn't in the rift",
             }}
             link='https://wiki.warframe.com/w/Limbo'
           />
@@ -298,7 +298,7 @@ const HowToFishView: FC = () => {
               name: 'Oxylus',
               uniqueName: '/Lotus/Types/Sentinels/SentinelPowersuits/RadarPowerSuit',
               description:
-                  "Oxylus's Scan Aquatic Lifeforms provides a fish highlight similar to luminous dye, and provides waypoints on the map.",
+                "Oxylus's Scan Aquatic Lifeforms provides a fish highlight similar to luminous dye, and provides waypoints on the map.",
             }}
             link='https://wiki.warframe.com/w/Oxylus'
             link2={{ a: 'https://wiki.warframe.com/w/Scan_Aquatic_Lifeforms', title: t('howto.equipment.mod') }}

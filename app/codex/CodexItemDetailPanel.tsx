@@ -187,8 +187,8 @@ const CodexItemDetailContent: FC<CodexItemDetailContentProps> = ({ detail }: Cod
               </tr>
             </thead>
             <tbody>
-              {detail.drops.map((drop, index) => (
-                <tr key={`${drop.location}-${drop.type}-${index}`}>
+              {detail.drops.map((drop) => (
+                <tr key={`${drop.location}-${drop.type}-${drop.chance}-${drop.rarity}`}>
                   <td>{drop.location ?? '—'}</td>
                   <td>{drop.type ?? '—'}</td>
                   <td>{drop.chance != null ? formatChance(drop.chance) : '—'}</td>

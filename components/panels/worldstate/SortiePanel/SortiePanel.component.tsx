@@ -79,7 +79,7 @@ const SortiePanel: FC<SortiePanelProps> = ({ sortie = {} }: SortiePanelProps) =>
         </HubPanelListItem>
         {missions.map((mission, index) => (
           <HubPanelListItem
-            key={`sortie-${index}`}
+            key={`${mission.node}-${mission.missionType || mission.type}-${mission.modifier}`}
             borderless={index !== missions.length - 1}
             borderBottom={index === missions.length - 1}
             compact={index !== missions.length - 1}

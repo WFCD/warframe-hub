@@ -42,7 +42,7 @@ npm run build
 npm start            # http://localhost:8742
 ```
 
-Requires [Node.js 24 LTS (Krypton)](https://nodejs.org/en/) (see `.nvmrc`). Copy [`.example.env`](.example.env) if you need `NEXT_PUBLIC_*` values.
+Requires [Node.js 26 LTS (Lithium)](https://nodejs.org/en/) (see `.nvmrc`). Copy [`.example.env`](.example.env) if you need `NEXT_PUBLIC_*` values.
 
 ## Obtain, feedback, and contribute
 
@@ -74,7 +74,7 @@ Preferences (platform, locale, panel layout, trackables) stay in the browser. Th
 
 ## Prerequisites
 
-- [Node.js 24 LTS (Krypton)](https://nodejs.org/en/) (see `.nvmrc`)
+- [Node.js 26 LTS (Lithium)](https://nodejs.org/en/) (see `.nvmrc`)
 - npm (ships with Node.js)
 
 ## Dependencies
